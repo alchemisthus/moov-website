@@ -1,0 +1,254 @@
+/* ========== MARQUEE - Pure CSS GPU Animation ========== */
+@keyframes marquee-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-selected-works {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.marquee-selected-works__track {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  animation: marquee-scroll 25s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.marquee-selected-works__segment {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-selected-works__text {
+  font-size: 13vw;
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+}
+
+.marquee-selected-works__dash {
+  font-size: 13vw;
+  font-weight: 300;
+  margin: 0 3vw;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1023px) {
+  .marquee-selected-works__track {
+    animation-duration: 10s;
+  }
+}
+/* ========== END MARQUEE ========== */
+
+/* ScrollStack.css - Neo-Brutalist Starry Design */
+.scroll-stack-scroller {
+  background-color: hsl(var(--background));
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.scroll-stack-inner {
+  padding: 10vh 0 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scroll-stack-card {
+  width: 92%;
+  max-width: 1200px;
+  height: auto;
+  max-height: 78vh;
+  margin-bottom: 2rem;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 60px;
+  display: block;
+  position: relative;
+}
+
+.scroll-stack-card > .inner-content {
+  background-color: hsl(var(--background)) !important;
+  border-radius: 60px !important;
+  padding: 2.5rem !important;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+/* --- HEADER AREA --- */
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.id-brand-group {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.huge-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 0.8;
+  color: hsl(var(--foreground));
+}
+
+.plan-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.plan-title {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: hsl(var(--foreground));
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.plan-price {
+  font-size: 1.2rem;
+  color: #A8FFD9;
+  font-weight: 700;
+  opacity: 1;
+}
+
+/* --- STAR BUTTON STYLE --- */
+.live-btn-star {
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.live-btn-star:hover {
+  transform: scale(1.05);
+}
+
+.live-btn-star > .inner-content {
+  background: hsl(var(--background)) !important;
+  border-radius: 100px !important;
+  padding: 0.8rem 2rem !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  text-transform: uppercase;
+}
+
+/* --- PLAN DETAILS GRID --- */
+.plan-details-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-top: 1.5rem;
+  flex: 1;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 0.5rem;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: center;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.2rem;
+  color: hsl(var(--foreground));
+  font-weight: 400;
+  opacity: 0.9;
+  font-family: 'Inter', sans-serif;
+}
+
+.feature-icon {
+  flex-shrink: 0;
+}
+
+
+/* --- RESPONSIVE STYLES --- */
+
+@media (max-width: 768px) {
+  .card-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .id-brand-group {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .huge-number {
+    font-size: 3rem;
+  }
+
+  .plan-title {
+    font-size: 1.2rem;
+  }
+
+  .live-btn-star {
+    align-self: flex-start;
+  }
+
+  .feature-item {
+    font-size: 1rem;
+  }
+
+  .scroll-stack-card {
+    border-radius: 30px;
+  }
+
+  .scroll-stack-card > .inner-content {
+    border-radius: 30px !important;
+    padding: 1.5rem !important;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .huge-number {
+    font-size: 2.5rem;
+  }
+
+  .plan-title {
+    font-size: 1.1rem;
+  }
+
+  .plan-price {
+    font-size: 1rem;
+  }
+
+  .live-btn-star > .inner-content {
+    padding: 0.6rem 1.5rem !important;
+    font-size: 0.7rem;
+  }
+
+  .feature-item {
+    font-size: 0.9rem;
+  }
+
+  .scroll-stack-card > .inner-content {
+    padding: 1.25rem !important;
+  }
+}
